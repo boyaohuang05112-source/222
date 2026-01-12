@@ -66,6 +66,19 @@ export const DISHES: Dish[] = [
       { label: 'Sweetness', value: 'Moderate' },
       { label: 'Texture', value: 'Velvety' }
     ]
+  },
+  {
+    id: '6',
+    name: 'BUBBLE TEA',
+    description: 'Creamy brown sugar bubble tea with chewy tapioca pearls and rich, caramelized flavor.',
+    image: '/bubble.png',
+    ingredients: ['Black Sugar', 'Tapioca Pearls', 'Fresh Milk', 'Premium Tea', 'Ice'],
+    story: 'A beloved Taiwanese classic that combines the richness of black sugar syrup with chewy tapioca pearls. Our bubble tea features handcrafted pearls that are perfectly soft and chewy, paired with premium tea and fresh milk. The brown sugar creates a deep, caramelized sweetness that balances beautifully with the creamy milk base.',
+    stats: [
+      { label: 'Sweetness', value: 'Adjustable' },
+      { label: 'Pearl Texture', value: 'Chewy' },
+      { label: 'Richness', value: 'Creamy' }
+    ]
   }
 ];
 

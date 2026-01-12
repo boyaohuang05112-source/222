@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dondon Vauxhall - Quality Ingredients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #F7F6F3;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .header h1 {
+      font-size: clamp(48px, 8vw, 100px);
+      font-weight: 900;
+      color: #f16e3a;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .header .subtitle {
+      font-size: clamp(18px, 3vw, 24px);
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* Brand Story Section */
+    .brand-story {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      margin-bottom: 60px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .brand-story h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      color: #f16e3a;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-story p {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: #555;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.8;
+    }
+
+    .brand-story p.italic {
+      font-style: italic;
+      color: #777;
+      font-size: clamp(14px, 2vw, 18px);
+    }
+
+    /* Ingredients Section */
+    .ingredients-section {
+      background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+      padding: 60px 40px;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      border: 2px solid rgba(241, 110, 58, 0.2);
+      margin-bottom: 60px;
+    }
+
+    .ingredients-section h2 {
+      font-size: clamp(32px, 5vw, 42px);
+      font-weight: 900;
+      color: #f16e3a;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: -0.01em;
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .ingredient-card {
+      background: white;
+      padding: 24px 20px;
+      border-radius: 16px;
+      border: 2px solid rgba(241, 110, 58, 0.3);
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .ingredient-card:hover {
+      border-color: #f16e3a;
+      background: rgba(241, 110, 58, 0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(241, 110, 58, 0.2);
+    }
+
+    .ingredient-card p {
+      font-size: clamp(13px, 1.8vw, 16px);
+      font-weight: 700;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+    }
+
+    /* Origin Story Section */
+    .origin-story {
+      background: #f16e3a;
+      padding: 60px 40px;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(241, 110, 58, 0.3);
+      color: white;
+      margin-bottom: 60px;
+    }
+
+    .origin-story h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: -0.01em;
+    }
+
+    .origin-story p {
+      font-size: clamp(16px, 2.5vw, 20px);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    .origin-story p:last-of-type {
+      opacity: 0.9;
+      font-size: clamp(14px, 2vw, 18px);
+    }
+
+    /* Location Section */
+    .location-section {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .location-section h3 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 900;
+      color: #f16e3a;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .location-section p {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .location-section .address {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 700;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #f16e3a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 16px;
+      }
+
+      .brand-story,
+      .ingredients-section,
+      .origin-story,
+      .location-section {
+        padding: 40px 24px;
+      }
+
+      .ingredients-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+      }
+
+      .ingredient-card {
+        padding: 20px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .ingredients-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>DONDON VAUXHALL</h1>
+      <p class="subtitle">Quality Ingredients Landing Page</p>
+    </div>
+
+    <!-- Brand Story -->
+    <div class="brand-story">
+      <h2>What We Do</h2>
+      <p>
+        At Dondon, we believe that exceptional food starts with exceptional ingredients. Located in the heart of Vauxhall, London, we bring authentic Asian comfort food crafted with premium, carefully sourced ingredients from around the world.
+      </p>
+      <p class="italic">
+        From our kitchen in Vauxhall, we combine traditional Asian cooking techniques with the finest ingredients to create dishes that nourish both body and soul.
+      </p>
+    </div>
+
+    <!-- Main Ingredients -->
+    <div class="ingredients-section">
+      <h2>Main Ingredients</h2>
+      <div class="ingredients-grid">
+        <div class="ingredient-card">
+          <p>82% Milk Fat Butter</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Free Range Eggs</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Iberico Pork</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Grass-Fed Beef</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Wholemeal</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Organic Flour</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Free Range Poultry</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Organic Milk</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Olive Oil<br>(where possible)</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Fermentation</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Fortified</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Turmeric</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Mixed Grain Rice</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Soba Noodles</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Sourdough</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Fruits & Vegetables</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Salmon</p>
+        </div>
+        <div class="ingredient-card">
+          <p>Seafood</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Origin Story -->
+    <div class="origin-story">
+      <h2>Where We're From</h2>
+      <p>
+        Dondon was born from a passion for authentic Asian comfort food, combining flavors from Chinese, Japanese, Korean, Malaysian, Indian, and Vietnamese cuisines.
+      </p>
+      <p>
+        Our journey started on Miles Street in Vauxhall, where we bring together premium ingredients and traditional techniques to create dishes that celebrate the rich culinary heritage of Asia, right here in London.
+      </p>
+    </div>
+
+    <!-- Location -->
+    <div class="location-section">
+      <h3>Visit Us</h3>
+      <p>Miles Street, Vauxhall</p>
+      <p class="address">London</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>&copy; 2024 Dondon Vauxhall. All rights reserved.</p>
+      <p style="margin-top: 10px;">Premium Asian Comfort Food in the Heart of London</p>
+    </div>
+  </div>
+</body>
+</html>

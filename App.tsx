@@ -18,6 +18,7 @@ const App: React.FC = () => {
   const [activeMenuIndex, setActiveMenuIndex] = useState(0);
   const [isMenuInfoVisible, setIsMenuInfoVisible] = useState(false);
   const [activeSeasonIndex, setActiveSeasonIndex] = useState(0);
+  const [activeBottomSection, setActiveBottomSection] = useState(0); // 0 = Our Cuisines, 1 = Premium Ingredients
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -90,6 +91,13 @@ const App: React.FC = () => {
               VAUXHALL
             </h1>
             
+            <p className="text-lg md:text-2xl font-bold text-neutral-700 text-center mt-6 max-w-2xl italic">
+              Clean, powerful Asian comfort food
+            </p>
+            <p className="text-sm md:text-base text-neutral-600 text-center mt-3 max-w-xl">
+              Authentic flavors for modern lifestyle
+            </p>
+            
             <button 
               onClick={() => navigateTo(PageId.ImmersiveBg)}
               className="mt-12 px-10 py-3 bg-[#333] text-white font-bold text-[11px] uppercase tracking-[0.3em] rounded-full hover:bg-black transition-all hover:scale-105 active:scale-95 shadow-xl border border-white/10"
@@ -109,9 +117,15 @@ const App: React.FC = () => {
               alt="Background"
             />
           </div>
-          <div className="relative z-20 text-center max-w-6xl animate-in fade-in duration-2000 mt-[-200px] md:mt-[-250px]">
-             <h2 className="text-4xl md:text-6xl font-bold text-[#f16e3a] tracking-tight mb-4 text-center">Each dish is built with</h2>
-             <h3 className="text-5xl md:text-7xl font-black text-[#f16e3a] tracking-tighter uppercase leading-none text-center">PATIENCE, FOCUS & CLARITY</h3>
+          <div className="relative z-20 text-center max-w-6xl animate-in fade-in duration-2000 mt-[-280px] md:mt-[-350px]">
+             <h2 className="text-3xl md:text-5xl font-bold text-[#f16e3a] tracking-tight mb-3 text-center">Each dish is crafted with</h2>
+             <p className="text-lg md:text-xl text-neutral-700 mb-4 text-center max-w-3xl mx-auto italic font-medium">
+               fresh, clean and nutritious ingredients.
+             </p>
+             <h3 className="text-5xl md:text-7xl font-black text-[#f16e3a] tracking-tighter uppercase leading-none text-center mb-4">PATIENCE, FOCUS & CLARITY</h3>
+             <p className="text-base md:text-lg text-neutral-600 text-center max-w-2xl mx-auto font-semibold">
+               Power your day, work, study, London life?
+             </p>
           </div>
         </section>
 
@@ -119,7 +133,7 @@ const App: React.FC = () => {
         <section id={PageId.AboutIntro} className="scroll-snap-section flex flex-col items-center justify-center relative overflow-hidden bg-[#F7F6F3] px-6 text-center">
           <div className="relative z-10 flex flex-col items-center w-full max-w-6xl animate-in fade-in duration-1000">
             <h2 className="text-6xl md:text-[100px] font-black text-[#f16e3a] tracking-tighter leading-[0.85] uppercase mb-8">ABOUT DONDON</h2>
-            <div className="w-[260px] md:w-[420px] aspect-[16/9] bg-white p-1 shadow-xl mt-16 md:mt-24">
+            <div className="w-[260px] md:w-[420px] aspect-[16/9] bg-white p-1 shadow-xl">
               <img src="/picture.png" className="w-full h-full object-cover grayscale-[20%]" alt="Chefs at work" />
             </div>
             <button onClick={() => navigateTo(PageId.ChefPopOut)} className="mt-12 px-10 py-2 bg-[#424242] text-white font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-md">LEARN MORE</button>
@@ -137,11 +151,34 @@ const App: React.FC = () => {
                 alt="Chef"
               />
             </div>
+            <div className="mt-6 md:mt-8 relative z-20 w-full px-4">
+              <div className="flex items-center justify-center gap-1.5 md:gap-2 flex-nowrap overflow-x-auto pb-2">
+                <span className="text-[10px] md:text-xs text-neutral-500 uppercase tracking-wide font-medium whitespace-nowrap shrink-0">
+                  Authentic flavors from
+                </span>
+                {['Chinese', 'Japanese', 'Korean', 'Malaysia', 'Indian', 'Vietnamese'].map((cuisine, index) => (
+                  <React.Fragment key={index}>
+                    <div
+                      className="px-2 md:px-3 py-1 md:py-1.5 bg-white/90 border-2 border-[#f16e3a]/50 rounded-md shadow-sm hover:bg-[#f16e3a]/15 hover:border-[#f16e3a] hover:scale-105 transition-all duration-300 cursor-default shrink-0"
+                    >
+                      <span className="text-[10px] md:text-xs font-bold text-[#f16e3a] uppercase tracking-wide whitespace-nowrap">
+                        {cuisine}
+                      </span>
+                    </div>
+                    {index === 5 && (
+                      <span className="text-[10px] md:text-xs text-neutral-500 uppercase tracking-wide font-medium whitespace-nowrap shrink-0">
+                        cuisines
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Page 5: Our Story (Scaled down and centered) */}
-        <section id={PageId.ChefIdle} className="scroll-snap-section flex flex-col items-center justify-center py-24 bg-[#F7F6F3] text-center px-6">
+        <section id={PageId.ChefIdle} className="scroll-snap-section flex flex-col items-center justify-center py-12 md:py-16 bg-[#F7F6F3] text-center px-6">
           <div className="max-w-7xl w-full flex flex-col items-center scale-90 md:scale-75 origin-center">
             <h2 className="text-7xl md:text-[120px] font-black text-[#f16e3a] tracking-tight leading-none mb-8 uppercase">OUR STORY</h2>
             <p className="text-xl md:text-[28px] font-bold text-[#f16e3a] text-center max-w-4xl leading-snug mb-16">
@@ -149,7 +186,7 @@ const App: React.FC = () => {
               first shop, inspired by the everyday flavors we grew up with.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mb-12">
               <div className="aspect-[1.4/1] rounded-[24px] overflow-hidden shadow-sm">
                 <img src="/vauxhall.jpg" className="w-full h-full object-cover" alt="Vauxhall London Skyline"/>
               </div>
@@ -178,8 +215,81 @@ const App: React.FC = () => {
                 <div className="mb-4">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="image-pixelated opacity-90"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
                 </div>
-                <h4 className="pixel-font text-3xl mb-3 font-bold uppercase tracking-tight">Fresh Every Day</h4>
+                <h4 className="pixel-font text-3xl mb-3 font-bold uppercase tracking-tight">FRESH EVERY DAY</h4>
                 <p className="text-[12px] font-bold leading-relaxed max-w-[280px] uppercase opacity-90">No shortcuts, no preservatives — just honest flavors prepared with care.</p>
+              </div>
+            </div>
+
+            {/* Bottom sections with sliding navigation */}
+            <div className="relative w-full max-w-5xl mt-8">
+              {/* Navigation Buttons */}
+              <button
+                onClick={() => setActiveBottomSection((prev) => (prev - 1 + 2) % 2)}
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 md:-translate-x-16 z-10 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg border-2 border-[#f16e3a]/30 hover:border-[#f16e3a] hover:bg-[#f16e3a]/10 transition-all duration-300 flex items-center justify-center group"
+                aria-label="Previous section"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#f16e3a] group-hover:text-[#f16e3a]">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+              
+              <button
+                onClick={() => setActiveBottomSection((prev) => (prev + 1) % 2)}
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 md:translate-x-16 z-10 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg border-2 border-[#f16e3a]/30 hover:border-[#f16e3a] hover:bg-[#f16e3a]/10 transition-all duration-300 flex items-center justify-center group"
+                aria-label="Next section"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#f16e3a] group-hover:text-[#f16e3a]">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+
+              {/* Sliding Container */}
+              <div className="relative overflow-hidden rounded-2xl">
+                <div
+                  className="flex transition-transform duration-500 ease-in-out"
+                  style={{ transform: `translateX(-${activeBottomSection * 100}%)` }}
+                >
+                  {/* Section 1: Our Cuisines */}
+                  <div className="min-w-full bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-neutral-100">
+                    <h3 className="text-2xl md:text-3xl font-black text-[#f16e3a] mb-4 text-center uppercase tracking-tight">Our Cuisines</h3>
+                    <p className="text-base md:text-lg text-neutral-700 text-center mb-4">
+                      Authentic flavors from across Asia
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-3 md:gap-4">
+                      {['Chinese', 'Japanese', 'Korean', 'Malaysia', 'Indian', 'Vietnamese'].map((cuisine) => (
+                        <span key={cuisine} className="px-4 py-2 bg-[#f16e3a]/10 text-[#f16e3a] font-bold text-sm uppercase tracking-wide rounded-full border border-[#f16e3a]/20 hover:bg-[#f16e3a]/20 transition-all">
+                          {cuisine}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Section 2: Premium Ingredients */}
+                  <div className="min-w-full bg-gradient-to-br from-neutral-50 to-neutral-100 p-6 md:p-8 rounded-2xl border-2 border-[#f16e3a]/20 shadow-lg">
+                    <h4 className="text-xl md:text-2xl font-black text-[#f16e3a] mb-4 text-center uppercase tracking-tight">Premium Ingredients</h4>
+                    <p className="text-xs md:text-sm text-neutral-700 text-center leading-relaxed font-medium">
+                      82% milk fat butter • Free range eggs • Iberico pork • Grass-fed beef • Wholemeal • Organic flour • Free range poultry • Organic milk • Olive oil where possible • Fermentation • Fortified
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Indicator Dots */}
+              <div className="flex justify-center gap-2 mt-4">
+                <button
+                  onClick={() => setActiveBottomSection(0)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    activeBottomSection === 0 ? 'bg-[#f16e3a] w-8' : 'bg-[#f16e3a]/30'
+                  }`}
+                  aria-label="Go to Our Cuisines"
+                />
+                <button
+                  onClick={() => setActiveBottomSection(1)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    activeBottomSection === 1 ? 'bg-[#f16e3a] w-8' : 'bg-[#f16e3a]/30'
+                  }`}
+                  aria-label="Go to Premium Ingredients"
+                />
               </div>
             </div>
           </div>
@@ -272,6 +382,11 @@ const App: React.FC = () => {
              <span className="opacity-40">SCROLL TO BROWSE</span>
              <div className="w-16 h-[1.5px] bg-[#f16e3a]/40" />
           </div>
+          <div className="absolute bottom-16 left-24 max-w-xs">
+            <p className="text-[10px] text-neutral-600 font-medium leading-relaxed opacity-80">
+              Each dish is crafted with fresh, clean and nutritious ingredients
+            </p>
+          </div>
         </section>
 
         {/* Page 8: Dish Detail */}
@@ -290,7 +405,12 @@ const App: React.FC = () => {
                         <p key={ing} className="pixel-font text-2xl text-neutral-600 tracking-tight uppercase">• {ing}</p>
                       ))}
                     </div>
-                    <p className="text-[16px] font-bold text-neutral-500 leading-relaxed max-w-sm uppercase tracking-tight">{selectedDishDetail.story}</p>
+                    <p className="text-[16px] font-bold text-neutral-500 leading-relaxed max-w-sm uppercase tracking-tight mb-4">{selectedDishDetail.story}</p>
+                    <div className="pt-4 border-t border-neutral-200">
+                      <p className="text-[12px] text-neutral-600 leading-relaxed italic">
+                        Each dish is crafted with fresh, clean and nutritious ingredients.
+                      </p>
+                    </div>
                  </div>
                </div>
             </div>
